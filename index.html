@@ -130,7 +130,7 @@
 <!-- Tela de Bloqueio por Senha -->
 <div id="tela-senha" style="position:fixed;inset:0;background:#133b7c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;">
   <div style="background:#fff;padding:28px;border-radius:10px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);">
-    <div style="font-size:22px;font-weight:900;color:#133b7c;margin-bottom:4px;">Almeids GAMES</div>
+    <div style="font-size:22px;font-weight:900;color:#133b7c;margin-bottom:4px;">Almeids Games</div>
     <div style="font-size:13px;color:#64748b;margin-bottom:18px;">Acesso restrito — Digite sua senha</div>
     <input type="password" id="input-senha" placeholder="Senha de acesso" onkeydown="if(event.key==='Enter') verificarSenha()" style="width:100%;padding:12px;border:2px solid #cbd5e1;border-radius:6px;font-size:16px;text-align:center;margin-bottom:12px;">
     <button onclick="verificarSenha()" style="width:100%;padding:12px;background:#133b7c;color:#f5d142;border:none;border-radius:6px;font-weight:bold;font-size:15px;cursor:pointer;">Entrar</button>
@@ -154,11 +154,11 @@
     </div>
   </div>
 
-    <div style="display:flex;gap:5px;align-items:center">
-      <select id="lista-salvos" style="padding:8px;border-radius:6px;border:1px solid #cbd5e1;max-width:240px;font-size:12px" onchange="carregarOrcamento(this.value)">
+    <div style="display:flex;gap:6px;align-items:center;width:100%;max-width:340px;">
+      <select id="lista-salvos" style="flex:1;min-width:0;width:100%;padding:8px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;" onchange="carregarOrcamento(this.value)">
         <option value="">-- Orçamentos Salvos --</option>
       </select>
-      <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
+      <button class="btn-rem" style="flex-shrink:0;" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
     </div>
 	
   <div class="faixa-titulo">ORÇAMENTO Nº: <input type="number" id="num" value="433"></div>
