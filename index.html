@@ -154,6 +154,13 @@
     </div>
   </div>
 
+    <div style="display:flex;gap:5px;align-items:center">
+      <select id="lista-salvos" style="padding:8px;border-radius:6px;border:1px solid #cbd5e1;max-width:240px;font-size:12px" onchange="carregarOrcamento(this.value)">
+        <option value="">-- Orçamentos Salvos --</option>
+      </select>
+      <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
+    </div>
+	
   <div class="faixa-titulo">ORÇAMENTO Nº: <input type="number" id="num" value="433"></div>
 
   <div class="cliente-row">
@@ -166,13 +173,6 @@
       <button class="btn btn-add" onclick="addItem()">+ Item</button>
       <button class="btn btn-novo" onclick="novo()">Novo</button>
       <button class="btn" style="background:#0284c7;color:#fff" onclick="salvarOrcamento()">Salvar</button>
-    </div>
-
-    <div style="display:flex;gap:5px;align-items:center">
-      <select id="lista-salvos" style="padding:8px;border-radius:6px;border:1px solid #cbd5e1;max-width:240px;font-size:12px" onchange="carregarOrcamento(this.value)">
-        <option value="">-- Orçamentos Salvos --</option>
-      </select>
-      <button class="btn-rem" onclick="excluirOrcamento()" title="Excluir orçamento selecionado">X</button>
     </div>
 
     <button class="btn btn-pdf" onclick="gerarPDF()">Salvar PDF / Imprimir</button>
@@ -328,7 +328,7 @@ const PRODUTOS_CADASTRADOS = [
   { nome: "Interface Karaoke (Somente Interface)", preco: 35.00 },
   { nome: "Interface Karaoke c/ cabo usb e chitote", preco: 70.00 },
   { nome: "Interface Karaoke C/ Moldura e Cabo USB", preco: 120.00 },
-  { nome: "Interface Karaoke c/ Teclado Mecanico MX c/ Cabo USB", preco: 130.00 },
+  { nome: "Interface Karaoke c/ Teclado Mecanico MX c/ Cabo USB", preco: 150.00 },
   { nome: "Interface Karaoke c/ Teclado Moldura Metal c/ Cabo USB", preco: 150.00 },
   { nome: "Interface Karaoke Com Chicote", preco: 70.00 },
   { nome: "Interface Karaoke Membrana Cabo USB", preco: 85.00 },
@@ -336,6 +336,7 @@ const PRODUTOS_CADASTRADOS = [
   { nome: "Interface P/ Jogo Pac Man 2 Players", preco: 80.00 },
   { nome: "Interface p/ Jogo Subway", preco: 35.00 },
   { nome: "Interface p/ Jogo Subway c/ Cabo Usb e Chicote Instalação", preco: 50.00 },
+  { nome: "Placa Zero Delay Legacy Mini", preco: 30.00 },
   { nome: "INTERFACE PAC MAN 2 PLAYERS ZERO DELAY CABO USB CHICOTE", preco: 50.00 },
   { nome: "Interface Subway Completa", preco: 50.00 },
   { nome: "INTERFACE TECLADO 17 TECLAS - PERSONALIZADO", preco: 35.00 },
@@ -357,7 +358,6 @@ const PRODUTOS_CADASTRADOS = [
   { nome: "Placa Passa ou Repassa", preco: 45.00 },
   { nome: "Placa Tri Mode Rapberry Pico Nativa PS4", preco: 85.00 },
   { nome: "Placa X-input, Nativa PS4, Xbox360", preco: 85.00 },
-  { nome: "Placa Zero Delay Legacy Mini", preco: 30.00 },
   { nome: "Placar Digital Basquete C/ Audio", preco: 350.00 },
   { nome: "Sensor Lançador Pinball", preco: 35.00 },
   { nome: "Sensor Optico Arcade", preco: 35.00 },
