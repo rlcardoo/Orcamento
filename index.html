@@ -562,7 +562,7 @@ function enviarOuBaixarArquivo(arquivo, urlFallback) {
     navigator.share({
       files: [arquivo],
       title: arquivo.name,
-      text: 'Segue o orçamento da Almeids Games.'
+     // text: 'Segue o orçamento da Almeids Games.'
     }).catch(function(erro) {
       if (erro.name !== 'AbortError') {
         baixarFallback(urlFallback, arquivo.name);
