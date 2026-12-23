@@ -591,16 +591,33 @@ function exportarOrcamento(tipo) {
   const cliente = (document.getElementById('cliente').value || 'Cliente').trim().replace(/\s+/g, '_');
   const nomeBase = `Orcamento_${num}_${cliente}`;
 
-  // Esconde botões de controle e caixas de edição antes de capturar
+  // Salva a posição atual da tela e rola para o topo para evitar cortes
+  const scrollAtual = window.scrollY;
+  window.scrollTo(0, 0);
+
+  // Esconde botões de controle e caixas de edição
   folha.classList.add('capturando');
 
   html2canvas(folha, {
     scale: 2,
     backgroundColor: '#ffffff',
-    useCORS: true
+    useCORS: true,
+    windowWidth: 860,
+    width: folha.scrollWidth,
+    height: folha.scrollHeight,
+    scrollX: 0,
+    scrollY: 0,
+    onclone: function(docClonado) {
+      // Garante que a folha clonada abra na altura total e formato de documento completo
+      const folhaClonada = docClonado.querySelector('.folha');
+      folhaClonada.style.width = '820px';
+      folhaClonada.style.maxWidth = '820px';
+      folhaClonada.style.height = 'auto';
+      folhaClonada.style.overflow = 'visible';
+    }
   }).then(function(canvas) {
-    // Devolve os botões na tela assim que termina a captura
     folha.classList.remove('capturando');
+    window.scrollTo(0, scrollAtual);
 
     if (tipo === 'imagem') {
       canvas.toBlob(function(blob) {
@@ -615,7 +632,7 @@ function exportarOrcamento(tipo) {
       }
       const { jsPDF } = window.jspdf;
       const imgData = canvas.toDataURL('image/png');
-      const larguraPdf = 210; // Largura padrão A4 em mm
+      const larguraPdf = 210;
       const alturaPdf = (canvas.height * larguraPdf) / canvas.width;
 
       const pdf = new jsPDF({
@@ -632,6 +649,7 @@ function exportarOrcamento(tipo) {
     }
   }).catch(function(err) {
     folha.classList.remove('capturando');
+    window.scrollTo(0, scrollAtual);
     alert('Erro ao gerar o arquivo: ' + err);
   });
 }
