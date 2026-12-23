@@ -599,19 +599,19 @@ function exportarOrcamento(tipo) {
   const obsTexto = (document.getElementById('obs').value || '').replace(/\n/g, '<br>');
   const nomeBase = `Orcamento_${num}_${clienteArquivo}`;
 
-  // Monta as linhas dos itens
+    // Monta as linhas dos itens em grid (imune ao CSS mobile da tag table)
   let linhasHtml = '';
   itens.forEach((it, i) => {
     const totalItem = (it.q * it.u).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     const unitItem = it.u.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     linhasHtml += `
-      <tr>
-        <td style="padding:7px 6px;border-bottom:1px solid #e2e8f0;text-align:center;color:#133b7c;font-weight:bold;">${i + 1}</td>
-        <td style="padding:7px 6px;border-bottom:1px solid #e2e8f0;font-weight:bold;">${it.d || '&nbsp;'}</td>
-        <td style="padding:7px 6px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:bold;">${it.q}</td>
-        <td style="padding:7px 6px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:bold;">${unitItem}</td>
-        <td style="padding:7px 6px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:bold;">${totalItem}</td>
-      </tr>`;
+      <div style="display:grid;grid-template-columns:45px 1fr 65px 115px 115px;border-bottom:1px solid #e2e8f0;font-size:13.5px;font-weight:bold;align-items:center;">
+        <div style="padding:7px 6px;text-align:center;color:#133b7c;">${i + 1}</div>
+        <div style="padding:7px 6px;text-align:left;">${it.d || '&nbsp;'}</div>
+        <div style="padding:7px 6px;text-align:center;">${it.q}</div>
+        <div style="padding:7px 6px;text-align:right;">${unitItem}</div>
+        <div style="padding:7px 6px;text-align:right;">${totalItem}</div>
+      </div>`;
   });
 
   // Cria um container limpo fora da tela com largura fixa de documento A4 (820px)
@@ -648,18 +648,17 @@ function exportarOrcamento(tipo) {
       <div>Data: <span>${dataTexto}</span></div>
     </div>
 
-    <table style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13.5px;">
-      <thead>
-        <tr>
-          <th style="background:#133b7c;color:#f5d142;padding:8px 6px;border:1px solid #fff;width:45px;">Item</th>
-          <th style="background:#133b7c;color:#f5d142;padding:8px 6px;border:1px solid #fff;text-align:left;">Descrição</th>
-          <th style="background:#133b7c;color:#f5d142;padding:8px 6px;border:1px solid #fff;width:65px;">Qtd.</th>
-          <th style="background:#133b7c;color:#f5d142;padding:8px 6px;border:1px solid #fff;width:115px;text-align:right;">Valor Unit.</th>
-          <th style="background:#133b7c;color:#f5d142;padding:8px 6px;border:1px solid #fff;width:115px;text-align:right;">Total</th>
-        </tr>
-      </thead>
-      <tbody>${linhasHtml}</tbody>
-    </table>
+    <div style="width:100%;margin-bottom:20px;">
+      <div style="display:grid;grid-template-columns:45px 1fr 65px 115px 115px;background:#133b7c;color:#f5d142;font-size:14px;font-weight:bold;">
+        <div style="padding:8px 6px;text-align:center;border-right:1px solid #fff;">Item</div>
+        <div style="padding:8px 6px;text-align:left;border-right:1px solid #fff;">Descrição</div>
+        <div style="padding:8px 6px;text-align:center;border-right:1px solid #fff;">Qtd.</div>
+        <div style="padding:8px 6px;text-align:right;border-right:1px solid #fff;">Valor Unit.</div>
+        <div style="padding:8px 6px;text-align:right;">Total</div>
+      </div>
+      ${linhasHtml}
+    </div>
+
 
     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px;">
       <div style="border:1px solid #cbd5e1;"><div style="background:#133b7c;color:#f5d142;font-weight:bold;font-size:14px;padding:6px;text-align:center;">Subtotal</div><div style="padding:8px;text-align:right;font-size:15px;font-weight:bold;">${subTexto}</div></div>
