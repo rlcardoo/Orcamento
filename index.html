@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
 <title>Orçamento - Almeids Games</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
+  .folha.capturando .controles,
+  .folha.capturando .no-print {
+    display: none !important;
+  }
+  .folha.capturando input,
+  .folha.capturando textarea {
+    border: none !important;
+    background: transparent !important;
+  }
   :root { --azul: #133b7c; --amarelo: #f5d142; }
   * { box-sizing: border-box; font-family: Arial, sans-serif; }
   body { background: #e2e8f0; margin: 0; padding: 20px; color: #111; }
@@ -175,7 +186,12 @@
       <button class="btn" style="background:#0284c7;color:#fff" onclick="salvarOrcamento()">Salvar</button>
     </div>
 
-    <button class="btn btn-pdf" onclick="gerarPDF()">Salvar PDF / Imprimir</button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn" style="background:#25d366;color:#fff" onclick="exportarOrcamento('imagem')">📷 Imagem</button>
+      <button class="btn btn-pdf" onclick="exportarOrcamento('pdf')">📄 Salvar PDF</button>
+    </div>
+  </div>
+
   </div>
   
   <table>
@@ -539,19 +555,85 @@ atualizarListaSalvos();
 hoje();
 render();
 
-function gerarPDF() {
+function enviarOuBaixarArquivo(arquivo, urlFallback) {
+  const ehCelular = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+  if (ehCelular && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+    navigator.share({
+      files: [arquivo],
+      title: arquivo.name,
+      text: 'Segue o orçamento da Almeids Games.'
+    }).catch(function(erro) {
+      if (erro.name !== 'AbortError') {
+        baixarFallback(urlFallback, arquivo.name);
+      }
+    });
+  } else {
+    baixarFallback(urlFallback, arquivo.name);
+  }
+}
+
+function baixarFallback(url, nomeArquivo) {
+  const link = document.createElement('a');
+  link.download = nomeArquivo;
+  link.href = url;
+  link.click();
+}
+
+function exportarOrcamento(tipo) {
+  if (typeof html2canvas === 'undefined') {
+    alert('Aguarde 1 segundo para carregar os recursos ou verifique sua internet.');
+    return;
+  }
+
+  const folha = document.querySelector('.folha');
   const num = document.getElementById('num').value || '000';
-  const cliente = (document.getElementById('cliente').value || 'Cliente').trim();
-  const tituloOriginal = document.title;
+  const cliente = (document.getElementById('cliente').value || 'Cliente').trim().replace(/\s+/g, '_');
+  const nomeBase = `Orcamento_${num}_${cliente}`;
 
-  // Define o nome que o navegador vai sugerir ao salvar o PDF
-  document.title = `${num}_${cliente}`;
-  window.print();
+  // Esconde botões de controle e caixas de edição antes de capturar
+  folha.classList.add('capturando');
 
-  // Restaura o título normal da aba logo depois
-  setTimeout(() => {
-    document.title = tituloOriginal;
-  }, 1000);
+  html2canvas(folha, {
+    scale: 2,
+    backgroundColor: '#ffffff',
+    useCORS: true
+  }).then(function(canvas) {
+    // Devolve os botões na tela assim que termina a captura
+    folha.classList.remove('capturando');
+
+    if (tipo === 'imagem') {
+      canvas.toBlob(function(blob) {
+        const arquivo = new File([blob], nomeBase + '.png', { type: 'image/png' });
+        const url = URL.createObjectURL(blob);
+        enviarOuBaixarArquivo(arquivo, url);
+      }, 'image/png');
+    } else if (tipo === 'pdf') {
+      if (!window.jspdf) {
+        alert('Aguarde 1 segundo para carregar o gerador de PDF.');
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const imgData = canvas.toDataURL('image/png');
+      const larguraPdf = 210; // Largura padrão A4 em mm
+      const alturaPdf = (canvas.height * larguraPdf) / canvas.width;
+
+      const pdf = new jsPDF({
+        orientation: alturaPdf > larguraPdf ? 'portrait' : 'landscape',
+        unit: 'mm',
+        format: [larguraPdf, alturaPdf]
+      });
+
+      pdf.addImage(imgData, 'PNG', 0, 0, larguraPdf, alturaPdf);
+      const pdfBlob = pdf.output('blob');
+      const arquivoPdf = new File([pdfBlob], nomeBase + '.pdf', { type: 'application/pdf' });
+      const urlPdf = URL.createObjectURL(pdfBlob);
+      enviarOuBaixarArquivo(arquivoPdf, urlPdf);
+    }
+  }).catch(function(err) {
+    folha.classList.remove('capturando');
+    alert('Erro ao gerar o arquivo: ' + err);
+  });
 }
 
 </script>
