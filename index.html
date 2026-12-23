@@ -591,29 +591,28 @@ function exportarOrcamento(tipo) {
   const cliente = (document.getElementById('cliente').value || 'Cliente').trim().replace(/\s+/g, '_');
   const nomeBase = `Orcamento_${num}_${cliente}`;
 
-  // Salva a posição atual da tela e rola para o topo para evitar cortes
   const scrollAtual = window.scrollY;
   window.scrollTo(0, 0);
 
-  // Esconde botões de controle e caixas de edição
   folha.classList.add('capturando');
 
   html2canvas(folha, {
     scale: 2,
     backgroundColor: '#ffffff',
     useCORS: true,
-    windowWidth: 860,
-    width: folha.scrollWidth,
-    height: folha.scrollHeight,
+    windowWidth: 900,
     scrollX: 0,
     scrollY: 0,
     onclone: function(docClonado) {
-      // Garante que a folha clonada abra na altura total e formato de documento completo
       const folhaClonada = docClonado.querySelector('.folha');
       folhaClonada.style.width = '820px';
       folhaClonada.style.maxWidth = '820px';
-      folhaClonada.style.height = 'auto';
-      folhaClonada.style.overflow = 'visible';
+      folhaClonada.style.margin = '0';
+
+      // Remove os textos de placeholder vazios na imagem/PDF
+      docClonado.querySelectorAll('input, textarea').forEach(function(el) {
+        el.removeAttribute('placeholder');
+      });
     }
   }).then(function(canvas) {
     folha.classList.remove('capturando');
